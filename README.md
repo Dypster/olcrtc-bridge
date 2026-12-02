@@ -14,15 +14,23 @@
   (XChaCha20). Сервис видит только видеопоток.
 - Входящие порты на VPS не нужны — только исходящие соединения.
 
-Движок: [ghostlane-project/olcrtc](https://github.com/ghostlane-project/olcrtc) (Apache-2.0).
-Клиент: [Ghostlane](https://github.com/ghostlane-project/ghostlane/releases/latest)
-(Android / Windows / iOS / macOS / Linux), нужна версия ≥ 1.0.514 — в ней появился DION.
+Всё нужное лежит в этом репозитории:
+
+- **Сервер** — исходники olcRTC со всеми зависимостями (`olcrtc/src`, сборка без интернета)
+  и готовый бинарник `bin/olcrtc-linux-amd64`.
+- **Клиент Ghostlane 1.0.514** (первая версия с DION) — установщики в разделе
+  **Releases** этого репозитория: Android (`.apk`), Windows (`.exe` и portable `.zip`),
+  macOS (`.dmg`), Linux (`.AppImage`). Контрольные суммы — `clients-SHA256SUMS.txt`.
 
 ## Что внутри
 
 | Папка | Что это |
 |---|---|
-| `olcrtc/Dockerfile` | сборка olcRTC из исходников (Go → alpine, ~43 МБ) |
+| `olcrtc/src/` | исходники olcRTC 0.16.0 + `vendor/` (все Go-зависимости) |
+| `olcrtc/Dockerfile` | сборка образа из `olcrtc/src` (Go → alpine, ~43 МБ), работает без сети |
+| `bin/olcrtc-linux-amd64` | готовый статический бинарник сервера/клиента |
+| Releases | установщики приложения Ghostlane для телефонов и ПК |
+| `licenses/` | тексты лицензий olcRTC (Apache-2.0) и Ghostlane (MIT) |
 | `olcrtc/tunnel/` | конфиг и compose туннеля (сервер в комнате DION) |
 | `olc-keys/` | сервис ключей: по ключу на клиента, сроки, отзыв на лету (Python stdlib, API на 127.0.0.1:8740) |
 | `systemd/` | `.path`-юнит: при изменении `keys.txt` шлёт SIGHUP туннелю → кольцо ключей перечитывается без перезапуска |
@@ -34,11 +42,11 @@
 1. **Встреча.** Зарегистрироваться на dion.vc (бесплатно), создать встречу,
    включить гостевой доступ по ссылке, без зала ожидания. Ссылка вида
    `https://dion.vc/event/xxx-xxx-xxx`.
-2. **Образ olcRTC:**
+2. **Образ olcRTC** (из исходников в репозитории):
    ```sh
-   git clone --depth 1 https://github.com/ghostlane-project/olcrtc.git olcrtc/src
    cd olcrtc && docker build -t olcrtc:0.16.0 .
    ```
+   Без Docker можно взять готовый `bin/olcrtc-linux-amd64 server.yaml`.
 3. **Сервис ключей:**
    ```sh
    mkdir -p /opt/olcrtc/keys olc-keys/data
@@ -90,6 +98,17 @@ API сервиса ключей (Bearer-токен): `GET /clients`, `POST /clie
 - Все клиенты в одной встрече делят одну полосу (~7 Мбит/с) — при росте
   числа клиентов поднимать несколько встреч/туннелей.
 - Любой из сервисов может закрыть гостевой вход в любой день — держать запасной канал.
+
+## Клиентам
+
+Установщик из Releases → в приложении «+» → вставить ключ `olcrtc://…` → подключиться.
+Скачивать по Wi-Fi: при белых списках GitHub не открывается.
+
+## Сторонний код
+
+olcRTC © авторы olcrtc / ghostlane-project, лицензия Apache-2.0 (`licenses/olcrtc-*`).
+Ghostlane © alananisimov, лицензия MIT (`licenses/ghostlane-MIT.txt`).
+Файлы включены без изменений, кроме добавленного `olcrtc/src/vendor/`.
 
 ## Ресурсы
 

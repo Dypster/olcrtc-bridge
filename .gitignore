@@ -5,5 +5,4 @@ olc-keys/data/*
 **/keys.txt
 **/room
 **/wd-client.yaml
-olcrtc/src/
 *.bak*
