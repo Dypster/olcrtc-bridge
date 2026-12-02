@@ -1,0 +1,4 @@
+[
+ {"name": "dion", "provider": "dion", "transport": "vp8channel",
+  "room": "https://dion.vc/event/XXX-XXX-XXX", "label": "DION"}
+]

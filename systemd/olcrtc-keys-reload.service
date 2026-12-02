@@ -1,0 +1,5 @@
+[Unit]
+Description=Reload olcRTC key ring (SIGHUP to tunnels)
+[Service]
+Type=oneshot
+ExecStart=/bin/sh -c 'for c in olcrtc-dion; do docker kill -s HUP "$c" >/dev/null 2>&1 || true; done'

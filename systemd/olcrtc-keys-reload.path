@@ -1,0 +1,7 @@
+[Unit]
+Description=Watch olcRTC key ring
+[Path]
+PathChanged=/opt/olcrtc/keys/keys.txt
+Unit=olcrtc-keys-reload.service
+[Install]
+WantedBy=multi-user.target

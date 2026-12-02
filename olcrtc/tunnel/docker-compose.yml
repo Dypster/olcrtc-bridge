@@ -1,0 +1,16 @@
+version: "2.4"
+services:
+  olcrtc-dion:
+    image: olcrtc:0.16.0
+    container_name: olcrtc-dion
+    restart: unless-stopped
+    network_mode: host
+    command: ["/cfg/server.yaml"]
+    volumes:
+      - ./:/cfg:ro
+      - /opt/olcrtc/keys:/keys:ro
+    mem_limit: 256m
+    cpus: 1.0
+    logging:
+      driver: json-file
+      options: {max-size: "10m", max-file: "2"}

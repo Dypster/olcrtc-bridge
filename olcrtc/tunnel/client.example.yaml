@@ -1,0 +1,18 @@
+mode: cnc
+auth:
+  provider: dion
+room:
+  id: "https://dion.vc/event/XXX-XXX-XXX"
+crypto:
+  key_file: "key"
+net:
+  transport: vp8channel
+  dns: "1.1.1.1:53"
+liveness:
+  interval: 10s
+  timeout: 15s
+  failures: 4
+debug: false
+socks:
+  host: "127.0.0.1"
+  port: 8808

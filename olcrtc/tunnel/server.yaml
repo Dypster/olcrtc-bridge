@@ -1,0 +1,15 @@
+mode: srv
+auth:
+  provider: dion
+room:
+  id: "https://dion.vc/event/XXX-XXX-XXX"   # встреча DION с гостевым доступом
+crypto:
+  keys_file: "/keys/keys.txt"
+net:
+  transport: vp8channel
+  dns: "1.1.1.1:53"
+liveness:
+  interval: 10s
+  timeout: 15s
+  failures: 4
+debug: false

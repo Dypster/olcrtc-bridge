@@ -1,0 +1,9 @@
+# секреты и рабочие данные
+olc-keys/data/*
+!olc-keys/data/tunnels.example.json
+**/key
+**/keys.txt
+**/room
+**/wd-client.yaml
+olcrtc/src/
+*.bak*
