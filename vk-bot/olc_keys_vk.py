@@ -28,9 +28,9 @@ BTN_CANCEL = "Отмена"
 
 APPS_TEXT = (
     "📲 Приложение Ghostlane (скачивать по Wi-Fi — GitHub при белых списках не открывается):\n"
-    "Android: https://github.com/ghostlane-project/ghostlane/releases/latest/download/Ghostlane-universal.apk\n"
-    "Windows: https://github.com/ghostlane-project/ghostlane/releases/latest/download/Ghostlane-win-x64.exe\n"
-    "iPhone/Mac и другие: https://github.com/ghostlane-project/ghostlane/releases/latest\n\n"
+    "Android: https://github.com/Dypster/olcrtc-bridge/releases/download/clients-1.0.514/Ghostlane-1.0.514-android.apk\n"
+    "Windows: https://github.com/Dypster/olcrtc-bridge/releases/download/clients-1.0.514/Ghostlane-1.0.514-windows-amd64.exe\n"
+    "Mac, Linux и другие: https://github.com/Dypster/olcrtc-bridge/releases\n\n"
     "Как подключиться: установить → «+» → вставить ссылку-ключ выше → подключиться."
 )
 
